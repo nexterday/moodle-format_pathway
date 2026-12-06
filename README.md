@@ -202,12 +202,9 @@ Have a wish? Open an issue at [github.com/Nexterday](https://github.com/Nexterda
 
 ---
 
-## ⚠️ Honest status
+## ⚠️ Project status
 
-Pathway map is **alpha (0.3.0)**. It was written and reviewed without a live Moodle site, so expect small fixes on the first
-real run: the badge bridge is the most likely place for a first bug, the Moodle App template hasn't been tried in the real app,
-and the bundled JavaScript was built with esbuild rather than Moodle's Grunt (regenerate once with
-`npx grunt amd --root=course/format/pathway`). Please report anything you hit.
+Pathway map is in **alpha** (work in progress). It was written and reviewed without proper testing, so expect small fixes on the first, mainly in the badge bridge, the Moodle App template, and. Please report anything you hit.
 
 ---
 
