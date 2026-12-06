@@ -31,23 +31,27 @@ $functions = [
         'description' => 'Records the result of a spaced review of a weak spot.',
         'type' => 'write',
         'ajax' => true,
+        'services' => [MOODLE_OFFICIAL_MOBILE_SERVICE],
     ],
     'format_pathway_save_plan' => [
         'classname' => \format_pathway\external\save_plan::class,
         'description' => 'Saves or removes the learner study plan.',
         'type' => 'write',
         'ajax' => true,
+        'services' => [MOODLE_OFFICIAL_MOBILE_SERVICE],
     ],
     'format_pathway_toggle_review' => [
         'classname' => \format_pathway\external\toggle_review::class,
         'description' => 'Adds an activity to, or removes it from, the learner weak spots.',
         'type' => 'write',
         'ajax' => true,
+        'services' => [MOODLE_OFFICIAL_MOBILE_SERVICE],
     ],
     'format_pathway_set_leaderboard' => [
         'classname' => \format_pathway\external\set_leaderboard::class,
         'description' => 'Joins or leaves the course leaderboard.',
         'type' => 'write',
         'ajax' => true,
+        'services' => [MOODLE_OFFICIAL_MOBILE_SERVICE],
     ],
 ];

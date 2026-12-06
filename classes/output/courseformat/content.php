@@ -18,6 +18,7 @@ namespace format_pathway\output\courseformat;
 
 use core_courseformat\output\local\content as content_base;
 use format_pathway\local\manager;
+use format_pathway\local\teamwork;
 use renderer_base;
 
 /**
@@ -65,6 +66,7 @@ class content extends content_base {
         }
         $badges = $manager->get_badges();
         $board = $manager->get_leaderboard();
+        $challenge = (new teamwork($course))->get_active_view((int) $USER->id);
 
         $goal = (int) $summary['goal'];
         $goalvalues = array_unique(array_merge([10, 20, 30, 50, 100], [$goal]));
@@ -97,6 +99,10 @@ class content extends content_base {
             'boardnickname' => $board['nickname'],
             'weekly' => $board['weekly'],
             'alltime' => $board['alltime'],
+            'haschallenge' => $challenge !== null,
+            'challenge' => $challenge,
+            'candashboard' => has_capability('format/pathway:viewdashboard', \context_course::instance($course->id)),
+            'dashboardurl' => (new \moodle_url('/course/format/pathway/dashboard.php', ['courseid' => $course->id]))->out(false),
         ];
     }
 }

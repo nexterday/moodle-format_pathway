@@ -74,3 +74,29 @@ Feature: The pathway map shows progress, rewards and weak spots
     And I am on the "C1" "course" page logged in as "student1"
     Then I should see "Page one"
     And I should not see "Leaderboard"
+
+  @javascript
+  Scenario: Teachers see class-wide weak spots
+    Given I am on the "C1" "course" page logged in as "student1"
+    And I press "Mark for review"
+    And I should see "Added to your weak spots"
+    And I log out
+    When I am on the "C1" "course" page logged in as "teacher1"
+    And I follow "Teacher dashboard"
+    Then I should see "Weak spots by activity"
+    And I should see "Page one"
+    And I should see "Sam Learner"
+
+  @javascript
+  Scenario: A team challenge appears on the learner trail
+    Given I am on the "C1" "course" page logged in as "teacher1"
+    And I follow "Teacher dashboard"
+    When I set the field "Challenge name" to "Sprint week"
+    And I set the field "Class XP goal" to "300"
+    And I press "Create challenge"
+    Then I should see "Challenge created"
+    And I should see "Sprint week"
+    And I log out
+    And I am on the "C1" "course" page logged in as "student1"
+    And I should see "Team challenge"
+    And I should see "0 of 300 XP as a class"

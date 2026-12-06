@@ -82,7 +82,18 @@
         "boardjoined": true,
         "boardnickname": "Pathfinder",
         "weekly": [{"rank": 1, "name": "Pathfinder", "xp": 20, "isme": true}],
-        "alltime": [{"rank": 1, "name": "Pathfinder", "xp": 135, "isme": true}]
+        "alltime": [{"rank": 1, "name": "Pathfinder", "xp": 135, "isme": true}],
+        "candashboard": true,
+        "dashboardurl": "https://example.com/course/format/pathway/dashboard.php?courseid=2",
+        "haschallenge": true,
+        "challenge": {
+            "name": "Sprint week", "goalxp": 500, "totalxp": 240, "goalpct": 48, "goalreached": false,
+            "endsdate": "12/12/26", "hasteams": true,
+            "teams": [
+                {"rank": 1, "name": "Team Otter", "xp": 150, "members": 3, "ismine": true},
+                {"rank": 2, "name": "Team Fox", "xp": 90, "members": 3, "ismine": false}
+            ]
+        }
     }
 }}
 <div class="format-pathway" data-region="pathway" data-courseid="{{courseid}}">
@@ -119,6 +130,14 @@
         </div>
     </section>
     {{/summary}}
+
+    {{#candashboard}}
+    <div class="pathway-continue">
+        <a class="btn btn-outline-secondary" href="{{dashboardurl}}">
+            <i class="icon fa fa-chart-simple" aria-hidden="true"></i> {{#str}} dashboard, format_pathway {{/str}}
+        </a>
+    </div>
+    {{/candashboard}}
 
     {{#hasnext}}
     <div class="pathway-continue">
@@ -189,6 +208,34 @@
             {{/badges}}
         </ul>
     </section>
+
+    {{#haschallenge}}
+    {{#challenge}}
+    <section class="pathway-card pathway-challenge" aria-labelledby="pathway-challenge-title">
+        <h3 id="pathway-challenge-title">{{#str}} challenge, format_pathway {{/str}}: {{{name}}}</h3>
+        <p class="text-body-secondary">{{#str}} challengeends, format_pathway, {{endsdate}} {{/str}}</p>
+        <div class="progress pathway-bar">
+            <div class="progress-bar" role="progressbar" style="width: {{goalpct}}%" aria-valuenow="{{goalpct}}" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <p class="mt-2">
+            {{#goalreached}}<i class="icon fa fa-trophy" aria-hidden="true"></i> {{#str}} challengereached, format_pathway {{/str}}{{/goalreached}}
+            {{^goalreached}}{{#str}} challengeprogress, format_pathway, { "xp": {{totalxp}}, "goal": {{goalxp}} } {{/str}}{{/goalreached}}
+        </p>
+        {{#hasteams}}
+        <h4>{{#str}} teamstandings, format_pathway {{/str}}</h4>
+        <ol class="pathway-team-list list-unstyled">
+            {{#teams}}
+            <li class="{{#ismine}}is-me{{/ismine}}">
+                <span>{{rank}}</span><span>{{{name}}}</span>
+                <span class="text-body-secondary">{{#str}} teammembers, format_pathway, {{members}} {{/str}}</span>
+                <span>{{#str}} xpvalue, format_pathway, {{xp}} {{/str}}</span>
+            </li>
+            {{/teams}}
+        </ol>
+        {{/hasteams}}
+    </section>
+    {{/challenge}}
+    {{/haschallenge}}
 
     {{#boardenabled}}
     <details class="pathway-card pathway-board" {{#boardjoined}}open{{/boardjoined}}>

@@ -586,6 +586,9 @@ class manager {
                 'timecreated' => time(),
             ]);
         }
+        if ($new) {
+            (new badgebridge($this->course))->issue($this->userid, $new);
+        }
         return $new;
     }
 

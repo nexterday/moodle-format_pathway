@@ -178,6 +178,27 @@ class format_pathway extends core_courseformat\base {
 }
 
 /**
+ * Adds the teacher dashboard to the course navigation.
+ *
+ * @param navigation_node $navigation The course navigation node.
+ * @param stdClass $course The course.
+ * @param context $context The course context.
+ */
+function format_pathway_extend_navigation_course(navigation_node $navigation, stdClass $course, context $context) {
+    if ($course->format !== 'pathway' || !has_capability('format/pathway:viewdashboard', $context)) {
+        return;
+    }
+    $navigation->add(
+        get_string('dashboard', 'format_pathway'),
+        new moodle_url('/course/format/pathway/dashboard.php', ['courseid' => $course->id]),
+        navigation_node::TYPE_SETTING,
+        null,
+        'pathwaydashboard',
+        new pix_icon('i/report', '')
+    );
+}
+
+/**
  * Implements the inplace_editable callback for editing unit names.
  *
  * @param string $itemtype Type of the editable item.
