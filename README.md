@@ -18,7 +18,7 @@
 
 ---
 
-## 💡 The pitch
+## 💡 The idea
 
 Most courses are a long scroll of sections. Learners can't see where they are, what to do next, or why it matters,
 and teachers can't see who is slipping until the exam.
@@ -41,8 +41,6 @@ It is a **course format**, so there is nothing to bolt on. Pick it in Course set
 ---
 
 ## 📸 See it in action
-
-> Screenshots use mock data (German names, mixed German and English activity titles) rendered from the plugin's real templates and stylesheet.
 
 ### The learner's page
 
@@ -151,7 +149,6 @@ In editing mode Pathway shows the standard Moodle course editor. Nothing is take
 - [x] Moodle App tab via the mobile add-on mechanism
 - [x] Privacy API provider (export and delete)
 - [x] PHPUnit tests, Behat feature, GitHub Actions workflow for moodle-plugin-ci
-- [x] Prebuilt AMD module, no build step needed to run it
 
 ---
 
