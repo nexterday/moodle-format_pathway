@@ -204,7 +204,7 @@ Have a wish? Open an issue at [github.com/Nexterday](https://github.com/Nexterda
 
 ## ⚠️ Project status
 
-Pathway map is in **alpha** (work in progress). It was written and reviewed without proper testing, so expect small fixes on the first, mainly in the badge bridge, the Moodle App template, and. Please report anything you hit.
+Pathway map is in **alpha** (work in progress). It was developed and reviewed without proper testing (afterall, its a hobby project that was built with very limited freetime), so expect small fixes on the first, mainly in the badge bridge, the Moodle App template, and. Please report anything you hit.
 
 ---
 
